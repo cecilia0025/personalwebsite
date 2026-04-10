@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cecilia | 个人主页</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0051D5',
+                        secondary: '#4A90E2',
+                        accent: '#007AFF',
+                        light: '#F5F7FA',
+                        dark: '#1A1A2E'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #0051D5 0%, #4A90E2 100%);
+            }
+            .glass-effect {
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                background-color: rgba(255, 255, 255, 0.7);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A90E2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0051D5;
+        }
+        
+        /* 动画效果 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 聊天气泡样式 */
+        .chat-bubble {
+            position: relative;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .chat-bubble.user {
+            background-color: #0051D5;
+            color: white;
+            border-bottom-right-radius: 4px;
+            align-self: flex-end;
+        }
+        .chat-bubble.ai {
+            background-color: #F0F4F8;
+            color: #1A1A2E;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+        
+        /* 打字动画 */
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+        }
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            background-color: #0051D5;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 1px;
+            opacity: 0.6;
+            animation: typing 1.4s infinite both;
+        }
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes typing {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-gray-200">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-primary flex items-center">
+                <span>刘曦琳 Cecilia</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-700 hover:text-primary transition-all-300">关于我</a>
+                <a href="#interests" class="text-gray-700 hover:text-primary transition-all-300">兴趣爱好</a>
+                <a href="#works" class="text-gray-700 hover:text-primary transition-all-300">作品展示</a>
+                <a href="#chat" class="text-gray-700 hover:text-primary transition-all-300">数字分身</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#about" class="text-gray-700 hover:text-primary py-2 transition-all-300">关于我</a>
+                <a href="#interests" class="text-gray-700 hover:text-primary py-2 transition-all-300">兴趣爱好</a>
+                <a href="#works" class="text-gray-700 hover:text-primary py-2 transition-all-300">作品展示</a>
+                <a href="#chat" class="text-gray-700 hover:text-primary py-2 transition-all-300">数字分身</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <header class="pt-24 pb-12 md:pt-32 md:pb-24 bg-primary text-white">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row">
+            <div class="md:w-2/3 mb-8 md:mb-0 animate-on-scroll">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-shadow leading-tight">刘曦琳 Cecilia</h1>
+                <p class="text-2xl md:text-3xl mb-8 text-blue-100 leading-relaxed">AI 驱动，创造无限可能</p>
+                <p class="text-lg md:text-xl mb-10 max-w-lg leading-loose">一个正在学习用 AI 做产品的互联网运营，专注于出海游戏支付业务，拥有丰富的海外工作经验和游戏支付业务相关经历。</p>
+                <div class="flex flex-wrap gap-6">
+                    <a href="#chat" class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-blue-50 transition-all-300 shadow-xl whitespace-nowrap transform hover:scale-105">
+                        <i class="fa fa-comments mr-2"></i>AI 聊天
+                    </a>
+                    <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition-all-300 whitespace-nowrap">
+                        <i class="fa fa-envelope mr-2"></i>联系方式
+                    </a>
+                    <a href="#about" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition-all-300 whitespace-nowrap">
+                        <i class="fa fa-info-circle mr-2"></i>了解更多
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:flex md:w-1/3 justify-center animate-on-scroll">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-blue-300 rounded-full blur-2xl opacity-30 transform -translate-x-4 translate-y-4"></div>
+                    <div class="w-48 h-48 md:w-64 md:h-64 rounded-full bg-white border-4 border-white shadow-xl z-10 relative flex items-center justify-center text-primary">
+                        <span class="text-7xl md:text-9xl font-bold">C</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center animate-on-scroll">关于我</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-white rounded-2xl shadow-lg p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                            <i class="fa fa-briefcase text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">职业经历</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">互联网运营专家，985本硕毕业</p>
+                    <p class="text-gray-700 mb-4">专注于出海游戏支付业务，主要面向海外用户</p>
+                    <p class="text-gray-700">拥有丰富的海外工作经验和游戏支付业务相关经历</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                            <i class="fa fa-star text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">专业技能</h3>
+                    </div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3"></i>
+                            <span>出海项目运营与管理</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3"></i>
+                            <span>海外团队协作与沟通</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3"></i>
+                            <span>项目执行落地与优化</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-check-circle text-primary mr-3"></i>
+                            <span>数据分析与业务洞察</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                            <i class="fa fa-lightbulb-o text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">最近动态</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">正在整理个人作品集，展示项目成果</p>
+                    <p class="text-gray-700">尝试使用AI技术开发个人项目</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8 animate-on-scroll">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mr-4">
+                            <i class="fa fa-heart text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">个人特点</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">勇敢坚定，面对挑战勇往直前</p>
+                    <p class="text-gray-700 mb-4">持续学习，不断提升自我能力</p>
+                    <p class="text-gray-700">愿景：用智慧和勇敢，让生活变得更好</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学历&工作经历 -->
+    <section id="timeline" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center animate-on-scroll">学历&工作经历</h2>
+            <div class="max-w-5xl mx-auto">
+                <!-- 标签容器 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 标签 1 -->
+                    <div class="animate-on-scroll flex">
+                        <!-- 标签 -->
+                        <div class="bg-white p-6 rounded-lg shadow-md w-full flex flex-col justify-center">
+                            <div class="text-sm font-bold text-primary mb-2">2017-2021</div>
+                            <h3 class="text-xl font-bold text-primary">厦门大学传播学本科</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- 标签 2 -->
+                    <div class="animate-on-scroll flex">
+                        <!-- 标签 -->
+                        <div class="bg-white p-6 rounded-lg shadow-md w-full flex flex-col justify-center">
+                            <div class="text-sm font-bold text-primary mb-2">2021-2024</div>
+                            <h3 class="text-xl font-bold text-primary">同济大学新闻与传播学硕士</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- 标签 3 -->
+                    <div class="animate-on-scroll flex">
+                        <!-- 标签 -->
+                        <div class="bg-white p-6 rounded-lg shadow-md w-full flex flex-col justify-center">
+                            <div class="text-sm font-bold text-primary mb-2">2024-2026.5</div>
+                            <h3 class="text-xl font-bold text-primary">Payermax 平台产品运营</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示区 -->
+    <section id="works" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center animate-on-scroll">作品展示</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 作品 1 -->
+                <div class="work-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-on-scroll" data-id="work1">
+                    <!-- 作品主视觉区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/69d7a30c15908d0c2fa9bc71.png" alt="游戏八周年庆典活动" class="w-full h-full object-cover object-top">
+                    </div>
+                    <!-- 作品内容区 -->
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">某知名游戏八周年庆典营销活动</h3>
+                        <p class="text-gray-600 mb-4">在游戏八周年庆典用户消费意愿高涨的背景下，通过深度联动游戏热点，实现增长目标</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">营销</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">用增</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">转化</span>
+                        </div>
+                        <!-- 查看详情按钮 -->
+                        <button class="view-details inline-block bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all-300">
+                            查看详情
+                        </button>
+                    </div>
+                    <!-- 详情内容 -->
+                    <div class="details-content hidden absolute inset-0 bg-white rounded-xl p-8 z-10 overflow-y-auto">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-3xl font-bold">某知名游戏八周年庆典营销活动</h3>
+                            <button class="close-details text-gray-500 hover:text-gray-700 text-2xl">
+                                ×
+                            </button>
+                        </div>
+                        <p class="text-gray-600 mb-6">在游戏八周年庆典用户消费意愿高涨的背景下，通过深度联动游戏热点，实现增长目标</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">营销</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">用增</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">转化</span>
+                        </div>
+                        <!-- 详细描述 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">核心目标</h4>
+                            <p class="text-gray-700 mb-4">在游戏八周年庆典用户消费意愿高涨的背景下，通过深度联动游戏热点，实现以下增长目标：</p>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>存量激活：</strong>结合高频消费场景提升老用户活跃度，驱动 GMV 爆发式增长。</li>
+                                <li><strong>新客转化：</strong>利用厂商渠道曝光与庆典搜索热度，精准触达并转化潜在新用户。</li>
+                                <li><strong>客单价提升：</strong>通过差异化的促销 SKU 设计与阶梯式激励，拉动用户单次消费深度。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">奖品矩阵</h4>
+                            <p class="text-gray-700 mb-4">采取"核心利益点+渐进式激励"的双层驱动模式：</p>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>高额利益奖池（Top Rewards）：</strong>设置免费 10 USD / 1 USD 等核心 SKU 及游戏内礼包码，精准筛选并回馈高价值/高门槛消费用户，增强玩家粘性。</li>
+                                <li><strong>普惠激励奖池（Incentive Rewards）：</strong>设置小额优惠券（普惠）及大额满减券（进阶），通过"阳光普照"降低转化门槛，利用满减逻辑引导客单价向上波动。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">活动链路设计</h4>
+                            <p class="text-gray-700 mb-4">构建从"零门槛进入"到"高频消费"的漏斗转化模型：</p>
+                            <ol class="list-decimal list-inside text-gray-700 space-y-4 mb-6">
+                                <li><strong>低成本引流：</strong>采用"每日签到送抽奖"机制，在用户不付费的初期阶段，仅释放【激励型奖品】，建立用户访问习惯并完成心智预热。</li>
+                                <li>
+                                    <strong>分层转化任务：</strong>
+                                    <ol class="list-alpha list-inside text-gray-700 space-y-2 ml-6 mt-2">
+                                        <li><strong>基础任务：</strong>设置 5 次"任意金额充值"任务，转化免费用户为低客单付费用户。</li>
+                                        <li><strong>进阶任务：</strong>针对日常热卖 SKU 进行提价设计（稍高于常规热卖sku），设置 10 次指定金额充值任务，强制拉升客单价。</li>
+                                    </ol>
+                                </li>
+                                <li><strong>社交裂变：</strong>引入邀请新用户访问获取抽奖机会的机制，利用社交关系链实现低成本拉新裂变。</li>
+                            </ol>
+                        </div>
+                        <!-- 成果数据 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">关键复盘结果</h4>
+                            <div class="bg-blue-50 p-6 rounded-lg mb-4">
+                                <ul class="text-gray-700 space-y-3">
+                                    <li>• <strong>营收爆发：</strong>总 GMV 突破 $17k，环比增长 242%；活动结束后，日常日均 GMV 提升 56%，拉高游戏日常交易水平</li>
+                                    <li>• <strong>高效转化：</strong>点击-成交 UV 转化率 18.4%，项目 ROI 达到 113。</li>
+                                    <li>• <strong>拉新显著：</strong>活动页累计 UV 10k+；充值新用户（游戏 ID 维度）占比高达 61%，较日常销售期提升 32%。</li>
+                                    <li>• <strong>价值增长：</strong>客单价（ARPU）提升 13.2%，成功通过任务环节实现用户消费升级。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- 项目截图 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">项目截图</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                    <img src="https://pic1.imgdb.cn/item/69d7a30c15908d0c2fa9bc71.png" alt="游戏八周年庆典活动页面" class="w-full h-auto">
+                                </div>
+                                <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                    <img src="https://pic1.imgdb.cn/item/69d7a31215908d0c2fa9bc72.png" alt="游戏活动任务列表" class="w-full h-auto">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品 2 -->
+                <div class="work-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-on-scroll" data-id="work2">
+                    <!-- 作品主视觉区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/69d7a31415908d0c2fa9bc74.png" alt="Web端服务体系" class="w-full h-full object-cover object-top">
+                    </div>
+                    <!-- 作品内容区 -->
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">Web端服务体系从0-1构建与增长赋能</h3>
+                        <p class="text-gray-600 mb-4">主导商户充值独立站从0-1搭建，协调产研资源及客户需求，沉淀可复用标准化模板，内部培训外部推广合作</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">产品运营</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">web搭建</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">标准化模板</span>
+                        </div>
+                        <!-- 查看详情按钮 -->
+                        <button class="view-details inline-block bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all-300">
+                            查看详情
+                        </button>
+                    </div>
+                    <!-- 详情内容 -->
+                    <div class="details-content hidden absolute inset-0 bg-white rounded-xl p-8 z-10 overflow-y-auto">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-3xl font-bold">Web端服务体系从0-1构建与增长赋能</h3>
+                            <button class="close-details text-gray-500 hover:text-gray-700 text-2xl">
+                                ×
+                            </button>
+                        </div>
+                        <p class="text-gray-600 mb-6">主导商户充值独立站从0-1搭建，协调产研资源及客户需求，沉淀可复用标准化模板，内部培训外部推广合作</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">产品运营</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">web搭建</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">标准化模板</span>
+                        </div>
+                        <!-- 详细描述 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">全链路项目管理</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>端到端主导：</strong>深度沟通团队内外部需求，高效协调技术、设计及商务资源，主导并完成网站从 0 到 1 的全周期搭建。</li>
+                                <li><strong>标杆打造：</strong>成功跑通业务全流程，打造并沉淀为团队内首个服务模式优秀案例，实现业务模式的闭环验证。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">标准化建设与知识沉淀</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>方法论沉淀：</strong>在搭建过程中同步梳理并产出全套服务 SOP，涵盖对客沟通模版、团队分工矩阵、网站搭建技术标准及对客 FAQ 库，填补了团队在相关领域的文档空白。</li>
+                                <li><strong>赋能团队：</strong>组织并完成内部专题培训，将个人实战经验转化为团队通用能力，显著提升了后续项目的交付效率。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">策略输出与业务增长</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>全域运营赋能：</strong>为客户提供深度运营方案及引流策略支持，协助制定用户增长计划，打通 SEO 等多元引流路径。</li>
+                                <li>
+                                    <strong>量化成果：</strong>
+                                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-6 mt-2">
+                                        <li>营收突破：活动营销期间，网站单游戏 GMV 环比实现 220% 的爆发式增长。</li>
+                                        <li>流量优化：通过 SEO 专项优化，实现客户网站收录量突破，关键词点击量（Clicks）提升 37%。</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- 项目截图 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">项目截图</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                    <img src="https://pic1.imgdb.cn/item/69d7a31415908d0c2fa9bc74.png" alt="Web端服务体系" class="w-full h-auto">
+                                </div>
+                                <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                    <img src="https://pic1.imgdb.cn/item/69d7a31415908d0c2fa9bc73.png" alt="Web端服务体系" class="w-full h-auto">
+                                </div>
+                                <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                    <img src="https://pic1.imgdb.cn/item/69d7a31d15908d0c2fa9bc7c.png" alt="Web端服务体系" class="w-full h-auto">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品 3 -->
+                <div class="work-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-on-scroll" data-id="work3">
+                    <!-- 作品主视觉区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/69d7a31d15908d0c2fa9bc7b.png" alt="社媒大流量FB账号联动拉新转化" class="w-full h-full object-cover object-top">
+                    </div>
+                    <!-- 作品内容区 -->
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">社媒大流量FB账号联动拉新转化</h3>
+                        <p class="text-gray-600 mb-4">海外社媒用户增长策略，精准获客+有效转化</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">用户增长</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">社媒运营</span>
+                        </div>
+                        <!-- 查看详情按钮 -->
+                        <button class="view-details inline-block bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all-300">
+                            查看详情
+                        </button>
+                    </div>
+                    <!-- 详情内容 -->
+                    <div class="details-content hidden absolute inset-0 bg-white rounded-xl p-8 z-10 overflow-y-auto">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-3xl font-bold">社媒大流量FB账号联动拉新转化</h3>
+                            <button class="close-details text-gray-500 hover:text-gray-700 text-2xl">
+                                ×
+                            </button>
+                        </div>
+                        <p class="text-gray-600 mb-6">海外社媒用户增长策略，精准获客+有效转化</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">用户增长</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">社媒运营</span>
+                        </div>
+                        <!-- 详细描述 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">核心策略</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>精准获客：</strong>联动行业头部 Facebook 账号，通过高价值游戏道具作为核心钩子（Lead Magnet），精准触达潜在游戏受众并引导至自有平台。</li>
+                                <li><strong>链路自动化：</strong>设计“关注-私信-关键词触发”的自动化发奖路径，实现从外部公域流量到平台自有社媒账号的快速沉淀。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">活动机制设计</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>流量承接与转化：</strong>利用合作伙伴贴文作为流量入口，引导用户关注并私信，将一次性曝光转化为长期可触达的社媒粉丝。</li>
+                                <li>
+                                    <strong>分级激励体系：</strong>
+                                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-6 mt-2">
+                                        <li>核心奖励：游戏内实物/高价道具，用于引流及提升用户互动意愿。</li>
+                                        <li>激励奖励：阶梯式面额优惠券，在私信抽奖环节发放，既实现了预算的精准控制，又为新用户完成了首次消费的“破冰”刺激。</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">运营成果</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>用户增长：</strong>单次活动驱动自有社媒平台精准涨粉 1,000+。</li>
+                                <li><strong>流量爆发：</strong>平台指定活动承接页 DAU 突破 10,000+，成功实现从公域到站内的流量闭环。</li>
+                                <li><strong>互动热度：</strong>合作贴文获得 400+ 点赞及 70+ 互动评论，互动质量高。</li>
+                            </ul>
+                        </div>
+                        <!-- 项目截图 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">项目截图</h4>
+                            <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                <img src="https://pic1.imgdb.cn/item/69d7a31d15908d0c2fa9bc7b.png" alt="社媒大流量FB账号联动拉新转化" class="w-full h-auto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品 4 -->
+                <div class="work-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 animate-on-scroll" data-id="work4">
+                    <!-- 作品主视觉区域 -->
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://pic1.imgdb.cn/item/69d7a31c15908d0c2fa9bc7a.png" alt="全球化客服数据体系建设与自动化运营" class="w-full h-full object-cover object-top">
+                    </div>
+                    <!-- 作品内容区 -->
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-2">全球化客服数据体系建设与自动化运营</h3>
+                        <p class="text-gray-600 mb-4">建立规范化的客服数据分析工具，利用ai及知识库搭建，让客服响应自动化</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">自动化</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">数字化</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">客服体系</span>
+                        </div>
+                        <!-- 查看详情按钮 -->
+                        <button class="view-details inline-block bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all-300">
+                            查看详情
+                        </button>
+                    </div>
+                    <!-- 详情内容 -->
+                    <div class="details-content hidden absolute inset-0 bg-white rounded-xl p-8 z-10 overflow-y-auto">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="text-3xl font-bold">全球化客服数据体系建设与自动化运营</h3>
+                            <button class="close-details text-gray-500 hover:text-gray-700 text-2xl">
+                                ×
+                            </button>
+                        </div>
+                        <p class="text-gray-600 mb-6">建立规范化的客服数据分析工具，利用ai及知识库搭建，让客服响应自动化</p>
+                        <!-- 标签 -->
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">自动化</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">数字化</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">客服体系</span>
+                        </div>
+                        <!-- 详细描述 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">数字化基建与数据决策</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>架构重塑：</strong>作为主负责人搭建 Zendesk 工单分类体系，打通底层数据并集成可视化 Dashboard，实现客诉数据的数字化管理。</li>
+                                <li><strong>精细化洞察：</strong>建立周度分析机制，深度下钻渠道、地区及问题根因（特别是发货、欺诈类风险），通过数据回传驱动商品页与发货时效的体验迭代，将团队内部信息流转效率提升 70%。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">智能服务与知识管理</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>智能化提效：</strong>梳理跨地域（海外与上海）协同流程，搭建 Chatbot 智能服务台及知识库，通过“文档检索 + AI 总结”模式，降低团队间 60% 的信息差，提升客诉处理效率 30%。</li>
+                                <li><strong>标准化沉淀：</strong>建立知识库周度更新机制并输出标准化模版，确保业务知识的颗粒度归档与可持续维护。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">用户触点优化与响应体系</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>内容生态建设：</strong>主导并定期维护 FAQ 库与 Help Center， Review 工单回复模版，提升工单自动响应的专业度和可用性。</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-bold mb-4">专项策略与风险管控</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                                <li><strong>风控协同：</strong>主导制定平台风控策略及对客户沟通方案，负责高风险环节的用户加白名单机制，平衡用户体验与平台安全性。</li>
+                            </ul>
+                        </div>
+                        <!-- 项目截图 -->
+                        <div class="mb-8">
+                            <h4 class="text-xl font-bold mb-4">项目截图</h4>
+                            <div class="bg-gray-200 rounded-lg overflow-hidden">
+                                <img src="https://pic1.imgdb.cn/item/69d7a31c15908d0c2fa9bc7a.png" alt="全球化客服数据体系建设与自动化运营" class="w-full h-auto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 兴趣爱好 -->
+    <section id="interests" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center animate-on-scroll">兴趣爱好</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all-300 animate-on-scroll">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-primary mb-6 mx-auto">
+                        <i class="fa fa-book text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-4">文学与电影</h3>
+                    <p class="text-gray-700 text-center">热爱阅读各类文学作品，尤其关注当代文学和外国文学。同时也是电影爱好者，喜欢探讨电影艺术和叙事手法。</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all-300 animate-on-scroll">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-primary mb-6 mx-auto">
+                        <i class="fa fa-music text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-4">音乐与架子鼓</h3>
+                    <p class="text-gray-700 text-center">业余鼓手，正在学习架子鼓演奏。热爱各种音乐风格，尤其是摇滚、爵士和电子音乐。</p>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all-300 animate-on-scroll">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-primary mb-6 mx-auto">
+                        <i class="fa fa-microchip text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center mb-4">前沿科技</h3>
+                    <p class="text-gray-700 text-center">关注人工智能、智能设备等前沿科技领域，对AI应用和智能穿戴设备特别感兴趣。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数字分身聊天区 -->
+    <section id="chat" class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center animate-on-scroll">数字分身</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto animate-on-scroll">与我的AI数字分身聊天，了解更多关于我的信息，或者探讨工作和兴趣话题。</p>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden animate-on-scroll">
+                <div class="bg-primary text-white p-4 flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary mr-3">
+                        <i class="fa fa-android text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold">刘曦琳 AI</h3>
+                        <p class="text-xs text-blue-100">在线</p>
+                    </div>
+                </div>
+                
+                <div id="chat-container" class="p-4 h-96 overflow-y-auto flex flex-col space-y-4">
+                    <!-- 初始消息 -->
+                    <div class="chat-bubble ai animate-fade-in">
+                        你好！我是刘曦琳的数字分身。很高兴认识你！你可以问我关于刘曦琳的职业、兴趣爱好或者其他任何问题。
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-200 p-4">
+                    <div class="flex">
+                        <input type="text" id="chat-input" placeholder="输入你的问题..." 
+                               class="flex-1 border border-gray-300 rounded-l-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                        <button id="send-button" class="bg-primary text-white px-6 py-3 rounded-r-full hover:bg-blue-700 transition-all-300">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-500">
+                        试试这些问题："你最近在做什么？"、"你的职业是什么？"、"你有哪些作品？"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 弹窗 -->
+    <div id="phone-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-primary">联系电话</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <p class="text-gray-700 text-center text-lg mb-4">+86 18059437349</p>
+            <div class="flex justify-center">
+                <button class="close-modal bg-primary text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all-300">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="email-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-primary">电子邮箱</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <p class="text-gray-700 text-center text-lg mb-4">cecilia0025@163.com</p>
+            <div class="flex justify-center">
+                <button class="close-modal bg-primary text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all-300">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="wechat-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 max-w-sm w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-primary">微信</h3>
+                <button class="close-modal text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <p class="text-gray-700 text-center text-lg mb-4">lxl-stillalive</p>
+            <div class="flex justify-center">
+                <button class="close-modal bg-primary text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all-300">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer id="contact" class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold mb-2">刘曦琳 Cecilia</h3>
+                    <p class="text-gray-400">勇往直前，风禾尽起</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <button id="phone-button" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center hover:bg-green-700 transition-all-300">
+                        <i class="fa fa-phone"></i>
+                    </button>
+                    <button id="email-button" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-all-300">
+                        <i class="fa fa-envelope"></i>
+                    </button>
+                    <button id="wechat-button" class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center hover:bg-green-600 transition-all-300">
+                        <i class="fa fa-weixin"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <hr class="border-gray-800 my-8">
+            
+            <div class="text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Cecilia. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 滚动动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // 弹窗功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneButton = document.getElementById('phone-button');
+            const emailButton = document.getElementById('email-button');
+            const wechatButton = document.getElementById('wechat-button');
+            const phoneModal = document.getElementById('phone-modal');
+            const emailModal = document.getElementById('email-modal');
+            const wechatModal = document.getElementById('wechat-modal');
+            const closeButtons = document.querySelectorAll('.close-modal');
+            
+            // 显示电话弹窗
+            phoneButton.addEventListener('click', function() {
+                phoneModal.classList.remove('hidden');
+            });
+            
+            // 显示邮箱弹窗
+            emailButton.addEventListener('click', function() {
+                emailModal.classList.remove('hidden');
+            });
+            
+            // 显示微信弹窗
+            wechatButton.addEventListener('click', function() {
+                wechatModal.classList.remove('hidden');
+            });
+            
+            // 关闭弹窗
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    phoneModal.classList.add('hidden');
+                    emailModal.classList.add('hidden');
+                    wechatModal.classList.add('hidden');
+                });
+            });
+            
+            // 点击弹窗外部关闭
+            window.addEventListener('click', function(event) {
+                if (event.target === phoneModal) {
+                    phoneModal.classList.add('hidden');
+                }
+                if (event.target === emailModal) {
+                    emailModal.classList.add('hidden');
+                }
+                if (event.target === wechatModal) {
+                    wechatModal.classList.add('hidden');
+                }
+            });
+        });
+        
+        // 数字分身聊天功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chat-container');
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-button');
+            
+            // 预设问答对
+            const qaDatabase = [
+                {
+                    keywords: ['你好', '嗨', 'hello', 'hi'],
+                    response: '你好！我是刘曦琳的数字分身。很高兴认识你！'
+                },
+                {
+                    keywords: ['你是谁', '什么是数字分身'],
+                    response: '我是刘曦琳的AI数字分身，可以回答关于她的问题，包括职业经历、兴趣爱好等。'
+                },
+                {
+                    keywords: ['最近', '在做什么', '近况'],
+                    response: '刘曦琳最近在寻找新的工作机会，让她的技能能被更好应用在团队和业务赋能中。刘曦琳最近也在尝试使用AI技术开发个人项目，用ai赋能生产力。'
+                },
+                {
+                    keywords: ['职业', '工作', '做什么'],
+                    response: '刘曦琳是一位互联网运营专家，985本硕毕业，专注于出海游戏支付业务，主要面向海外用户。她拥有丰富的海外工作经验和游戏支付业务相关经历。'
+                },
+                {
+                    keywords: ['作品', '项目', '案例'],
+                    response: '刘曦琳有多个出海游戏支付项目的成功案例，包括海外社媒用户增长策略、游戏营销活动转化提升、web独立站从0-1搭建等。你可以在个人主页中，查看到她的代表作品。'
+                },
+                {
+                    keywords: ['联系', '联系方式', '怎么联系'],
+                    response: '你可以通过电话或电子邮件联系刘曦琳。她的电话号码是+86 18059437349，邮箱是cecilia0025@163.com。你也可以点击网站底部的联系按钮查看这些信息。'
+                },
+                {
+                    keywords: ['技能', '专长', '擅长'],
+                    response: '刘曦琳擅长出海项目运营与管理、海外团队协作与沟通、项目执行落地与优化，以及数据分析与业务洞察。'
+                },
+                {
+                    keywords: ['兴趣', '爱好', '喜欢什么'],
+                    response: '刘曦琳热爱文学与电影，是一名业余鼓手，正在学习架子鼓演奏。她也关注人工智能、智能设备等前沿科技领域。'
+                },
+                {
+                    keywords: ['特点', '性格', '特别之处'],
+                    response: '刘曦琳勇敢坚定，面对挑战勇往直前。她持续学习，不断提升自我能力。她的愿景是用智慧和勇敢，让生活变得更好。'
+                },
+                {
+                    keywords: ['学习', '教育背景'],
+                    response: '刘曦琳拥有985高校的本科和硕士学位，专业背景与互联网和商业相关。她现在仍在不断学习，包括架子鼓、数据分析和AI技术等。'
+                },
+                {
+                    keywords: ['谢谢', '谢谢你', '感谢', 'Thanks', 'thank you'],
+                    response: '不客气！很高兴能帮到你。如果你还有其他关于刘曦琳的问题，随时可以问我。'
+                }
+            ];
+            
+            // 默认回复
+            const defaultResponse = '抱歉，我无法回答这个问题。你可以尝试通过页面底部的联系方式，联系刘曦琳本人，进一步了解她。';
+            
+            // 发送消息函数
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message === '') return;
+                
+                // 添加用户消息
+                addMessage(message, 'user');
+                chatInput.value = '';
+                
+                // 显示AI正在输入
+                showTypingIndicator();
+                
+                // 延迟回复，模拟AI思考
+                setTimeout(() => {
+                    // 移除输入指示器
+                    removeTypingIndicator();
+                    
+                    // 查找匹配的回复
+                    const response = findResponse(message);
+                    
+                    // 添加AI回复
+                    addMessage(response, 'ai');
+                    
+                    // 滚动到底部
+                    scrollToBottom();
+                }, 1000);
+            }
+            
+            // 添加消息到聊天区
+            function addMessage(text, sender) {
+                const messageElement = document.createElement('div');
+                messageElement.className = `chat-bubble ${sender}`;
+                messageElement.textContent = text;
+                messageElement.style.animation = 'fadeIn 0.3s ease-in-out';
+                chatContainer.appendChild(messageElement);
+                scrollToBottom();
+            }
+            
+            // 显示AI正在输入指示器
+            function showTypingIndicator() {
+                const typingElement = document.createElement('div');
+                typingElement.className = 'chat-bubble ai typing-indicator-container';
+                typingElement.id = 'typing-indicator';
+                typingElement.innerHTML = `
+                    <div class="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                `;
+                chatContainer.appendChild(typingElement);
+                scrollToBottom();
+            }
+            
+            // 移除输入指示器
+            function removeTypingIndicator() {
+                const typingElement = document.getElementById('typing-indicator');
+                if (typingElement) {
+                    typingElement.remove();
+                }
+            }
+            
+            // 查找匹配的回复
+            function findResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                // 检查是否有匹配的关键词
+                for (const qa of qaDatabase) {
+                    for (const keyword of qa.keywords) {
+                        if (lowerMessage.includes(keyword.toLowerCase())) {
+                            return qa.response;
+                        }
+                    }
+                }
+                
+                // 如果没有匹配，返回默认回复
+                return defaultResponse;
+            }
+            
+            // 滚动到底部
+            function scrollToBottom() {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            // 发送按钮点击事件
+            sendButton.addEventListener('click', sendMessage);
+            
+            // 输入框回车事件
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // 初始滚动到底部
+            scrollToBottom();
+        });
+        
+        // 作品卡片交互功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const workCards = document.querySelectorAll('.work-card');
+            const viewDetailsButtons = document.querySelectorAll('.view-details');
+            const closeDetailsButtons = document.querySelectorAll('.close-details');
+            
+            // 查看详情按钮点击事件
+            viewDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.work-card');
+                    const detailsContent = card.querySelector('.details-content');
+                    
+                    // 显示详情内容
+                    detailsContent.classList.remove('hidden');
+                    
+                    // 为卡片添加放大效果
+                    card.style.position = 'relative';
+                    card.style.zIndex = '20';
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.width = '100%';
+                    card.style.gridColumn = '1 / -1';
+                    card.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)';
+                    
+                    // 其他卡片透明度降低
+                    workCards.forEach(otherCard => {
+                        if (otherCard !== card) {
+                            otherCard.style.opacity = '0.5';
+                            otherCard.style.transition = 'opacity 0.3s ease';
+                        }
+                    });
+                    
+                    // 滚动到卡片位置
+                    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+            
+            // 关闭详情按钮点击事件
+            closeDetailsButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const detailsContent = this.closest('.details-content');
+                    const card = detailsContent.closest('.work-card');
+                    
+                    // 隐藏详情内容
+                    detailsContent.classList.add('hidden');
+                    
+                    // 恢复卡片原始状态
+                    card.style.position = '';
+                    card.style.zIndex = '';
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.width = '';
+                    card.style.gridColumn = '';
+                    card.style.boxShadow = '';
+                    
+                    // 恢复其他卡片透明度
+                    workCards.forEach(otherCard => {
+                        otherCard.style.opacity = '1';
+                        otherCard.style.transition = 'opacity 0.3s ease';
+                    });
+                });
+            });
+            
+            // 点击卡片外空白处关闭卡片
+            document.addEventListener('click', function(event) {
+                // 检查点击的目标是否在任何work-card内部
+                const targetInCard = event.target.closest('.work-card');
+                
+                // 如果点击的目标不在任何work-card内部
+                if (!targetInCard) {
+                    // 关闭所有打开的卡片
+                    const openDetails = document.querySelectorAll('.details-content:not(.hidden)');
+                    openDetails.forEach(details => {
+                        const card = details.closest('.work-card');
+                        
+                        // 隐藏详情内容
+                        details.classList.add('hidden');
+                        
+                        // 恢复卡片原始状态
+                        card.style.position = '';
+                        card.style.zIndex = '';
+                        card.style.transition = 'all 0.3s ease';
+                        card.style.width = '';
+                        card.style.gridColumn = '';
+                        card.style.boxShadow = '';
+                        
+                        // 恢复其他卡片透明度
+                        workCards.forEach(otherCard => {
+                            otherCard.style.opacity = '1';
+                            otherCard.style.transition = 'opacity 0.3s ease';
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
